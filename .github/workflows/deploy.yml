@@ -41,5 +41,9 @@ jobs:
             sudo docker stop ml-api || true
             sudo docker rm ml-api || true
             
-            # 3. Run the new container on Port 80
-            sudo docker run -d --name ml-api -p 80:8000 ${{ secrets.DOCKERHUB_USERNAME }}/ml-cost-api:latest       
+            # 3. Run the new container on Port 80 with the required variable
+            sudo docker run -d \
+            --name ml-api \
+            -p 80:8000 \
+            -e MODEL_PATH="models/model.pkl" \
+            ${{ secrets.DOCKERHUB_USERNAME }}/ml-cost-api:latest 
